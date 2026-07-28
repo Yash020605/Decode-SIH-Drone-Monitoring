@@ -1,0 +1,19 @@
+name: "Roads Agent"
+version: "1.0.0"
+description: "Autonomous aerial road infrastructure analysis and fault detection agent utilizing YOLO11n."
+capabilities:
+  inputs:
+    - type: "multipart/form-data"
+      description: "Drone imagery ingestion via API payload."
+    - type: "batch_folder_paths"
+      description: "Local directory paths for batch inference."
+  outputs:
+    - "bounding_box_coordinates"
+    - "class_confidence_scores"
+    - "severity_categorization"
+    - "json_export"
+    - "onnx_artifact_export"
+dependencies:
+  - "ultralytics"
+  - "opencv-python"
+  - "fastapi"
