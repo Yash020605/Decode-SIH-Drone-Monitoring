@@ -7,19 +7,19 @@ from typing import Union, List, Dict, Any
 
 class RoadsAgent:
     """
-    Autonomous aerial road infrastructure analysis and fault detection agent utilizing YOLO11n.
+    Autonomous aerial road infrastructure analysis and fault detection agent utilizing YOLO11s (Multi-Class).
     """
     
-    def __init__(self, model_path: str = "models/best.pt"):
+    def __init__(self, model_path: str = "models/roads_v2.onnx"):
         """
         Initializes the agent and loads the ONNX or PyTorch weights.
         """
         self.model_path = model_path
-        # Fallback to YOLO11n if model doesn't exist for demo purposes
+        # Fallback to YOLO11s if model doesn't exist for demo purposes
         try:
             self.model = YOLO(model_path)
         except Exception:
-            self.model = YOLO("yolo11n.pt") 
+            self.model = YOLO("yolo11s.pt") 
 
     def _categorize_severity(self, bbox: List[float], conf: float) -> str:
         """

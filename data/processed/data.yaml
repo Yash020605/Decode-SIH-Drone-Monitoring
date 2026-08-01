@@ -6,6 +6,8 @@ test:  # test images (optional)
 # Classes
 names:
   0: pothole
+  1: crack
+  2: manhole
 
 # Hyperparameters (Augmentations configured here)
 hsv_h: 0.015  # image HSV-Hue augmentation (fraction)

@@ -19,7 +19,7 @@ def main():
 
     try:
         # Load a model
-        model = YOLO("yolo11n.pt")
+        model = YOLO("yolo11s.pt")
 
         # Train the model
         print("Starting training...")
@@ -31,9 +31,10 @@ def main():
             imgsz=640,
             device=device,
             amp=True,
-            batch=16,
+            batch=4,
+            workers=2,
             project="runs/detect",
-            name="train_yolo11n"
+            name="train_yolo11s_rdd"
         )
         print("Training complete.")
     finally:

@@ -1,17 +1,14 @@
-import os
 from ultralytics import YOLO
 
 def main():
-    model_path = "runs/detect/runs/detect/train_yolo11n/weights/best.pt"
-    if not os.path.exists(model_path):
-        print(f"Model path {model_path} does not exist.")
-        return
-
+    model_path = r"runs\detect\runs\detect\train_yolo11s_rdd-3\weights\best.pt"
+    print(f"Loading {model_path}...")
     model = YOLO(model_path)
     
-    print("Exporting model to ONNX format...")
-    success = model.export(format="onnx")
-    print(f"Export finished. Result: {success}")
+    print("Exporting to ONNX format...")
+    # Export to ONNX
+    path = model.export(format="onnx")
+    print(f"Export completed successfully. Saved to: {path}")
 
 if __name__ == "__main__":
     main()
