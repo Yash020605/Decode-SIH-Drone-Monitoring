@@ -3,7 +3,7 @@ from ultralytics import YOLO
 import json
 
 def main():
-    model_path = "runs/detect/runs/detect/train_yolo11n/weights/best.pt"
+    model_path = r"runs\detect\runs\detect\train_yolo11s_rdd-3\weights\best.pt"
     if not os.path.exists(model_path):
         print(f"Model path {model_path} does not exist.")
         return
